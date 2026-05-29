@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cuidoteca UFPE</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <nav class="navbar navbar-light bg-light">
+        <span class="navbar-brand mb-0 h1">CUIDOTECA | GESTÃO</span>
+      </nav>
+      <div class="row main-row m-2">
+        <div class="col-md-1">
+          <div class="bg-page-control">parte 1</div>
+        </div>
+        <div class="col-md-8">
+          <div class="row row-buttons">
+            <div class="col-md-2">
+              <select
+                name=""
+                id="select_actions"
+                class="form-select select_filter"
+              >
+                <option value="" disabled selected>Pesquisar</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button
+                type="button"
+                class="btn btn-primary w-100"
+                id="new parent"
+              >
+                <i class="fa-solid fa-circle-plus"></i> Mãe/Pai
+              </button>
+            </div>
+            <div class="col-md-2">
+              <button
+                type="button"
+                class="btn btn-primary w-100"
+                id="new child modal"
+                data-bs-toggle="modal" data-bs-target="#modalChild"
+              >
+                <i class="fa-solid fa-circle-plus"></i> Criança
+              </button>
+            </div>
+            <div class="col-md-2">
+              <button
+                type="button"
+                class="btn btn-primary w-100"
+                id="new occurrence"
+              >
+                <i class="fa-solid fa-circle-plus"></i> Ocorrências</button>
+            </div>
+            <div class="col-md-2">
+              <button
+                type="button"
+                class="btn btn-primary w-100"
+                id="new activity"
+              >
+                <i class="fa-solid fa-circle-plus"></i> Atividade
+              </button>
+            </div>
+            <div class="col-md-2">
+              <button
+                type="button"
+                class="btn btn-primary w-100"
+                id="new register"
+              >
+                <i class="fa-solid fa-file-lines"></i> Diário
+              </button>
+            </div>
+          </div>
+
+          <hr />
+          <h3 class="text-center">Lista de ações</h3>
+          <table class="table table-striped actions_table">
+            <thead>
+              <tr>
+                <th scope="row">Id /th></th>
+                <th scope="nome_acao">Nome Criança</th>
+                <th scope="classificacao">Idade</th>
+                <th scope="data_inicio">Responsável</th>
+                <th scope="action">Fazer relatório</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <td data-child="Criança 1">Criança 1</td>
+                <td data-age="8">8</td>
+                <td data-resp="Mãe 1">Mãe 1</td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn btn-primary w-100 btn_details"
+                    id="btn_detail"
+                    data-id="1"
+                    data-child="Criança 1"
+                    data-age="8"
+                    data-resp="Mãe 1"
+                  >
+                    <i class="fa-solid fa-eye"></i> Novo relatório
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">2</th>
+                <td data-child="Criança 2">Criança 2</td>
+                <td data-age="10">10</td>
+                <td data-resp="resp">Mãe 1</td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn btn-primary w-100 btn_details"
+                    id="btn_detail"
+                    data-id="2"
+                    data-child="Criança 2"
+                    data-age="10"
+                    data-resp="Mãe 1"
+                  >
+                    <i class="fa-solid fa-eye"></i> Novo relatório
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-3">
+          <iframe
+            src="https://calendar.google.com/calendar/embed?src=c_f2c7eff22ebd9d8a7e7b60b6512780c7a13a71b2555841c6dcba36bbcb8ca63a%40group.calendar.google.com&ctz=America%2FRecife"
+            style="border: 0"
+            width="320"
+            height="280"
+            frameborder="0"
+            scrolling="no"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+    <!--Modais-->
+    <!--Modal add criança-->
+    <div class="modal fade" tabindex="-1" id="modalChild">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Modal title</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <!--Accordion para preencher todos os dados da criança-->
+            <div class="accordion accordion-flush" id="accordionFlushExample">
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed accordion-one"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#flush-collapseOne"
+                    aria-expanded="false"
+                    aria-controls="flush-collapseOne"
+                  >
+                    <h5>Dados pessoais da criança</h5>
+                  </button>
+                </h2>
+                <div
+                  id="flush-collapseOne"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#accordionFlushExample"
+                >
+                  <div class="accordion-body">
+                    <div class="row row_name_nick">
+                      <div class="col-md-8">
+                        <label for="">Nome</label>
+                        <input type="text" class="form-control">
+                      </div>
+                      <div class="col-md-4">
+                        <label for="">Apelido</label>
+                        <input type="text" class="form-control">
+                      </div>
+                    </div>
+                    <div class="row row_dt_gender_color">
+                      <div class="col-md-4">
+                        <label for="">Data de nascimento</label>
+                        <input type="date" class="form-control">
+                      </div>
+                      <div class="col-md-4">
+                        <label for="">Sexo</label>
+                        <select name="" id="" class="form-select">
+                          <option value="Masculino">Masculino</option>
+                          <option value="Feminino">Feminino</option>
+                          <option value="Outro">Outro</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label for="">Cor/raça</label>
+                        <select name="" id="" class="form-select">
+                          <option value="Branca">Branca</option>
+                          <option value="Parda">Parda</option>
+                          <option value="Preta">Preta</option>
+                          <option value="Indígena">Indígena</option>
+                          <option value="Quilombola">Quilombola</option>
+                          <option value="Amarela (Asiático (a))">Amarela (Asiático (a))</option>
+                          <option value="Outro">Outro</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row row_pct_certidao_cpf">
+                      <div class="col-md-4">
+                        <label for="">PCT</label>
+                        <select name="" id="" class="form-select">
+                          <option value="Sim">Sim</option>
+                          <option value="Não">Não</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label for="">Num Certidão</label>
+                        <input type="text" class="form-control">
+                      </div>
+                      <div class="col-md-4">
+                        <label for="">CPF</label>
+                        <input type="text" class="form-control" maxlength="11">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#flush-collapseTwo"
+                    aria-expanded="false"
+                    aria-controls="flush-collapseTwo"
+                  >
+                    Escola da criança
+                  </button>
+                </h2>
+                <div
+                  id="flush-collapseTwo"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#accordionFlushExample"
+                >
+                  <div class="accordion-body">
+                    <div class="row row_escola">
+                      <div class="col-md-8">
+                        <label for="">Nome da escola</label>
+                        <input type="text" class="form-control">
+                      </div>
+                      <div class="col-md-2">
+                        <label for="">Ano</label>
+                        <input type="text" class="form-control">
+                      </div>
+                      <div class="col-md-2">
+                        <label for="">Turno</label>
+                        <input type="text" class="form-control">
+                      </div>
+                    </div>
+                    <div class="row row_textarea form-floating">
+                      <div class="col-md-12">
+                        <label for="A criança enfrenta dificuldades escolares?">A criança enfrente dificuldades escolares?</label>
+                        <textarea name="" id="" class="form-control" style="height: 100px" rows="10"></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#flush-collapseThree"
+                    aria-expanded="false"
+                    aria-controls="flush-collapseThree"
+                  >
+                    Saúde da criança
+                  </button>
+                </h2>
+                <div
+                  id="flush-collapseThree"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#accordionFlushExample"
+                >
+                  <div class="accordion-body">
+                    <div class="row row_child_medication">
+                      <div class="col-md-2">
+                        <label for="">Medicação contínua?</label>
+                        <select name="" id="" class="form-select">
+                          <option value="Sim">Sim</option>
+                          <option value="Não" selected>Não</option>
+                        </select>
+                      </div>
+                      <div class="col-md-10">
+                        <label for="">Informar o uso da(s) medicação(ões) continua(s) e frequência</label>
+                        <input type="text" class="form-control">
+                      </div>
+                    </div>
+                    <div class="row row_child_medication">
+                      <div class="col-md-2">
+                        <label for="">É PCD?</label>
+                        <select name="" id="has_pcd" class="form-select has_pcd">
+                          <option value="Sim">Sim</option>
+                          <option value="Não" selected>Não</option>
+                        </select>
+                      </div>
+                      <div class="col-md-2">
+                        <label for="">Faz tratamento?</label>
+                        <select name="" id="has_treatment" class="form-select has_treatment">
+                          <option value="Sim">Sim</option>
+                          <option value="Não" selected>Não</option>
+                        </select>
+                      </div>
+                      <div class="col-md-8">
+                        <label for="">Informar o tipo de tratamento</label>
+                        <input type="text" class="form-control treatment_type">
+                      </div>
+                    </div>
+                    <div class="row row_child_allergy">
+                      <div class="col-md-2">
+                        <label for="">Possui alergia?</label>
+                        <select name="" id="" class="form-select has_allergy">
+                          <option value="Sim">Sim</option>
+                          <option value="Não" selected>Não</option>
+                        </select>
+                      </div>
+                      <div class="col-md-2">
+                        <label for="">Alergia (s)</label>
+                        <select name="" id="allergy_type" multiple size=1 class="form-select allergy_type">
+                          <option value="Não possui alergia (s)" selected>Não possui alergia (s)</option>
+                          <option value="Ácaros da poeira">Ácaros da poeira</option>
+                          <option value="Pólen">Pólen</option>
+                          <option value="Pêlos de animais">Pêlos de animais</option>
+                          <option value="Mofo e fungos">Mofo e fungos</option>
+                          <option value="Fumaça de cigarro e poluição">Fumaça de cigarro e poluição</option>
+                          <option value="Dermatite de contato">Dermatite de contato</option>
+                          <option value="Dermatite atópica (Eczema)">Dermatite atópica (Eczema)</option>
+                          <option value="Urticária">Urticária</option>
+                          <option value="Látex">Látex</option>
+                          <option value="Picadas de insetos">Picadas de insetos</option>
+                          <option value="Leite de vaca">Leite de vaca</option>
+                          <option value="Ovos">Ovos</option>
+                          <option value="Amendoim">Amendoim</option>
+                          <option value="Trigo">Trigo</option>
+                          <option value="Frutos do mar">Frutos do mar</option>
+                          <option value="Soja">Soja</option>
+                          <option value="Castanhas e Nozes">Castanhas e Nozes</option>
+                          <option value="Medicamentos">Medicamentos</option>
+                          <option value="Corantes e Conservantes">Corantes e Conservantes</option>
+                          <option value="Outras">Outras</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label for="">Informar tipo de reação</label>
+                        <input type="text" class="form-control">
+                      </div>
+                      <div class="col-md-4">
+                        <label for="">Informar necessidade de medicação</label>
+                        <input type="text" class="form-control">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#flush-collapseThree"
+                    aria-expanded="false"
+                    aria-controls="flush-collapseThree"
+                  >
+                    Accordion Item #3
+                  </button>
+                </h2>
+                <div
+                  id="flush-collapseThree"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#accordionFlushExample"
+                >
+                  <div class="accordion-body">
+                    Placeholder content for this accordion, which is intended to
+                    demonstrate the <code>.accordion-flush</code> class. This is
+                    the third item’s accordion body. Nothing more exciting
+                    happening here in terms of content, but just filling up the
+                    space to make it look, at least at first glance, a bit more
+                    representative of how this would look in a real-world
+                    application.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button type="button" class="btn btn-primary">Save changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type='module'src="functions.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"
+      integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+  </body>
+</html>
